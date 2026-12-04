@@ -1439,6 +1439,65 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2b353d70b95228d4e9c9001cd2b1860c, type: 3}
+--- !u!1 &206874968
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 206874970}
+  - component: {fileID: 206874969}
+  m_Layer: 0
+  m_Name: ControladorPuzzleFinal (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &206874969
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 206874968}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd0b3cd8983d8614caf9466c1abc6a17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ControladorPuzzleFinal
+  painelPuzzleFinal: {fileID: 1279581396}
+  textoConclusao: {fileID: 1822245790}
+  botaoContinuar: {fileID: 1185219380}
+  atrasoMostrarVitoria: 0
+  painelVitoria: {fileID: 986578193}
+  imagemUltimoFragmento: {fileID: 1338748598}
+  spriteUltimoFragmento: {fileID: -1321666456935101736, guid: 10d87c50c9059a749868bbc947492afe, type: 3}
+  botaoProximaCena: {fileID: 1139406134}
+  nomeProximaCena: finallll
+  personagem: {fileID: 1089278208}
+  fragmentos:
+  - {fileID: 86290021}
+  - {fileID: 1395908081}
+  - {fileID: 52671496}
+  - {fileID: 2129559601}
+--- !u!4 &206874970
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 206874968}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &244791762
 GameObject:
   m_ObjectHideFlags: 0
@@ -3626,8 +3685,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 9.224, y: 21.027}
-  m_SizeDelta: {x: -1857.535, y: -881.77}
+  m_AnchoredPosition: {x: 73.78817, y: 72.23308}
+  m_SizeDelta: {x: -1871.3444, y: -870.8177}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &986578195
 MonoBehaviour:
@@ -11021,6 +11080,7 @@ SceneRoots:
   - {fileID: 1553820392}
   - {fileID: 327783441}
   - {fileID: 103769073}
+  - {fileID: 206874970}
   - {fileID: 274704254}
   - {fileID: 2088099371}
   - {fileID: 1440478884}

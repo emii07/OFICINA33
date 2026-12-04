@@ -32,7 +32,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Sala dos grandes personagens 1.unity
     guid: bc48768f6c5e88444b5f34bd68f9b71d
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/salagp22.unity
     guid: 8618bd34d8c5c2e4bbef43203ed0f193
   - enabled: 0
