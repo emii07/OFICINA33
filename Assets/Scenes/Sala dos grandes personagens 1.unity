@@ -5071,8 +5071,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -67.53363, y: 299.5387}
-  m_SizeDelta: {x: 1323.2213, y: 371.1089}
+  m_AnchoredPosition: {x: -67.53363, y: 276.95688}
+  m_SizeDelta: {x: 1484.2567, y: 416.2726}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1017249423
 MonoBehaviour:
@@ -5094,10 +5094,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "SUA MISS\xC3O!\nOs acontecimentos hist\xF3ricos est\xE3o embaralhados!\nObserve
-    a cor de cada acontecimento e arraste-o para o espa\xE7o correspondente, respeitando
-    a sequ\xEAncia cronol\xF3gica, do mais antigo ao mais recente.\nQuando terminar,
-    clique em VERIFICAR para conferir suas respostas!"
+  m_text: "SUA MISS\xC3O!\nOs acontecimentos hist\xF3ricos est\xE3o embaralhadosl\nObserve
+    a cor de cada acontecimento e arraste-o para o espa\xE7o correspondente. \nQuando
+    terminar, clique em VERIFICAR para conferir suas respostas!"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
