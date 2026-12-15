@@ -1,11 +1,18 @@
+
 using UnityEngine;
 
 public class Luminaria : MonoBehaviour
 {
     [Header("Informações do intelectual")]
     [SerializeField] private string nomeIntelectual;
+
     [TextArea(3, 8)]
     [SerializeField] private string biografia;
+
+    [Header("Informações para o inventário")]
+    [SerializeField] private string quemFoi;
+    [SerializeField] private string destaque;
+
     [SerializeField] private ControleLuminarias controleLuminarias;
 
     [Header("Configuração Especial (Luminária 4)")]
@@ -16,22 +23,36 @@ public class Luminaria : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        // Verifica se quem entrou foi o jogador (usando a Tag "Player")
         if (other.CompareTag("Player"))
         {
             if (!jaFoiAtivada)
             {
                 jaFoiAtivada = true;
+
                 if (controleLuminarias != null)
                 {
                     controleLuminarias.RegistrarLuminaria();
                 }
             }
 
-            // Exibe a biografia na interface
+            // Exibe a biografia completa na luminária
             if (BiografiaUI.Instance != null)
             {
                 BiografiaUI.Instance.MostrarBiografia(nomeIntelectual, biografia);
+
+                // Salva somente as informações resumidas
+                if (InventoryManager.Instance != null)
+                {
+                    string resumo =
+                        "Quem foi? " + quemFoi + "\n" +
+                        "Destaque: " + destaque;
+
+                    InventoryManager.Instance.AddInformation(
+                        nomeIntelectual,
+                        nomeIntelectual,
+                        resumo
+                    );
+                }
             }
             else
             {
