@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
@@ -9,6 +10,7 @@ public class ControladorPuzzleFinal : MonoBehaviour
     public GameObject painelPuzzleFinal;
     public TMP_Text textoConclusao;
     public GameObject botaoContinuar;
+
     [Tooltip("Tempo em segundos antes de abrir o painel de vitória (0 = imediato).")]
     public float atrasoMostrarVitoria = 0f;
 
@@ -52,9 +54,6 @@ public class ControladorPuzzleFinal : MonoBehaviour
         if (textoConclusao != null)
             textoConclusao.gameObject.SetActive(false);
 
-        if (botaoContinuar != null)
-            botaoContinuar.SetActive(false);
-
         if (painelVitoria != null)
             painelVitoria.SetActive(false);
 
@@ -77,9 +76,6 @@ public class ControladorPuzzleFinal : MonoBehaviour
 
         if (textoConclusao != null)
             textoConclusao.gameObject.SetActive(false);
-
-        if (botaoContinuar != null)
-            botaoContinuar.SetActive(false);
 
         if (painelVitoria != null)
             painelVitoria.SetActive(false);
@@ -113,9 +109,6 @@ public class ControladorPuzzleFinal : MonoBehaviour
             textoConclusao.text = "Parabéns! O Grande Livro foi reconstruído!";
             textoConclusao.gameObject.SetActive(true);
         }
-
-        if (botaoContinuar != null)
-            botaoContinuar.SetActive(false);
 
         Debug.Log("Livro da memória reconstruído! Abrindo painel de vitória...");
 
@@ -173,6 +166,7 @@ public class ControladorPuzzleFinal : MonoBehaviour
         }
 
         int proximaCenaIndex = SceneManager.GetActiveScene().buildIndex + 1;
+
         if (proximaCenaIndex < SceneManager.sceneCountInBuildSettings)
         {
             SceneManager.LoadScene(proximaCenaIndex);
