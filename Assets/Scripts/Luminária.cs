@@ -25,6 +25,12 @@ public class Luminaria : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
+            // Esconde o botão de anotações ao entrar na luminária
+            if (InventoryUI.Instance != null)
+            {
+                InventoryUI.Instance.MostrarBotaoAnotacoes(false);
+            }
+
             if (!jaFoiAtivada)
             {
                 jaFoiAtivada = true;
@@ -65,6 +71,12 @@ public class Luminaria : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
+            // Mostra novamente o botão ao sair da luminária
+            if (InventoryUI.Instance != null)
+            {
+                InventoryUI.Instance.MostrarBotaoAnotacoes(true);
+            }
+
             if (BiografiaUI.Instance != null)
             {
                 BiografiaUI.Instance.EsconderBiografia();
@@ -77,3 +89,4 @@ public class Luminaria : MonoBehaviour
         }
     }
 }
+

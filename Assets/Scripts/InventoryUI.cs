@@ -4,6 +4,8 @@ using TMPro;
 
 public class InventoryUI : MonoBehaviour
 {
+    public static InventoryUI Instance { get; private set; }
+
     [Header("Painel do inventário")]
     public GameObject painelAnotacoes;
 
@@ -14,10 +16,22 @@ public class InventoryUI : MonoBehaviour
     public TMP_Text tituloAnotacoes;
     public TMP_Text textoInformacoes;
 
+    private void Awake()
+    {
+        Instance = this;
+    }
+
+    private void Start()
+    {
+        botaoAnotacoes.SetActive(true);
+    }
+
     public void AbrirInventario()
     {
         painelAnotacoes.SetActive(true);
-        botaoAnotacoes.SetActive(false);
+
+        // Coloca o painel na frente dos outros elementos da interface
+        painelAnotacoes.transform.SetAsLastSibling();
 
         AtualizarInventario();
     }
@@ -25,7 +39,11 @@ public class InventoryUI : MonoBehaviour
     public void FecharInventario()
     {
         painelAnotacoes.SetActive(false);
-        botaoAnotacoes.SetActive(true);
+    }
+
+    public void MostrarBotaoAnotacoes(bool mostrar)
+    {
+        botaoAnotacoes.SetActive(mostrar);
     }
 
     private void AtualizarInventario()
