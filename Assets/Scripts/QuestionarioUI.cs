@@ -11,6 +11,9 @@ public class QuestionarioUI : MonoBehaviour
     [Header("Botão para abrir o questionário")]
     [SerializeField] private GameObject botaoQuestionario;
 
+    [Header("Botão de Anotações (Ocultar durante o questionário)")]
+    [SerializeField] private GameObject botaoAnotacoes;
+
     [Header("Resultado da Resposta")]
     [SerializeField] private TMP_Text textoResultado;
 
@@ -51,6 +54,12 @@ public class QuestionarioUI : MonoBehaviour
 
     private void Update()
     {
+        // Garante que o botão de anotações fique escondido enquanto o painel estiver aberto
+        if (botaoAnotacoes != null && painelQuestionario != null)
+        {
+            botaoAnotacoes.SetActive(!painelQuestionario.activeSelf);
+        }
+
         if (painelQuestionario.activeSelf && RespostaQuestionario.perguntasRespondidas >= 4 && !aguardandoFim)
         {
             if (textoPontuacao != null && !textoPontuacao.gameObject.activeSelf)
@@ -58,6 +67,15 @@ public class QuestionarioUI : MonoBehaviour
                 aguardandoFim = true;
                 StartCoroutine(EsperarEFinalizar());
             }
+        }
+    }
+
+    private void OnDisable()
+    {
+        // Garante que o botão volte mesmo se o script/objeto for desativado diretamente
+        if (botaoAnotacoes != null)
+        {
+            botaoAnotacoes.SetActive(true);
         }
     }
 
@@ -70,8 +88,10 @@ public class QuestionarioUI : MonoBehaviour
     public void AbrirQuestionario()
     {
         painelQuestionario.SetActive(true);
-        Time.timeScale = 0f; 
-        
+        Time.timeScale = 0f;
+
+        if (botaoAnotacoes != null) botaoAnotacoes.SetActive(false);
+
         aguardandoFim = false;
         RespostaQuestionario.acertos = 0;
         RespostaQuestionario.perguntasRespondidas = 0;
@@ -130,6 +150,9 @@ public class QuestionarioUI : MonoBehaviour
     {
         // Reativa a velocidade normal do jogo para que a personagem volte a andar
         Time.timeScale = 1f;
+
+        // Mostra o botão de anotações ANTES de desligar o painel
+        if (botaoAnotacoes != null) botaoAnotacoes.SetActive(true);
 
         if (textoPontuacao != null) textoPontuacao.gameObject.SetActive(false);
         if (botaoContinuar != null) botaoContinuar.SetActive(false);

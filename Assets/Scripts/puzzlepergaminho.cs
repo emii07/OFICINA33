@@ -1,11 +1,17 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using System.Collections.Generic;
 
 public class PuzzlePergaminho : MonoBehaviour
 {
     public static PuzzlePergaminho Instancia;
 
-    [Header("Peças do Pergaminho")]
+    [Header("Peças do Pergaminho (caso use arrastar)")]
     [SerializeField] private PecaArrastavel[] pecas;
+
+    [Header("Tiras por Clique")]
+    [SerializeField] private int totalTirasNecessarias = 3;
+    private HashSet<int> tirasClicadas = new HashSet<int>();
 
     [Header("Mensagem de Sucesso no Painel")]
     [Tooltip("Arraste aqui o TextMeshPro/GameObject de 'Pergaminho Restaurado'")]
@@ -15,8 +21,10 @@ public class PuzzlePergaminho : MonoBehaviour
     [SerializeField] private GameObject painelPergaminho;
     [SerializeField] private GameObject painelFragmento1;
 
-    [Header("Configurações")]
+    [Header("Configurações e Próxima Fase")]
     [SerializeField] private float tempoExibicaoFragmento = 4f;
+    [Tooltip("Nome exato da próxima cena no Build Settings (deixe vazio se não quiser trocar de cena)")]
+    [SerializeField] private string nomeProximaCena = "";
 
     private bool puzzleConcluido = false;
 
@@ -38,11 +46,24 @@ public class PuzzlePergaminho : MonoBehaviour
         }
     }
 
+    // Função que os botões 'tira 1', 'tira 2', 'tira 3' estão procurando no On Click ()
+    public void ClicarTira(int numeroTira)
+    {
+        if (puzzleConcluido) return;
+
+        tirasClicadas.Add(numeroTira);
+        Debug.Log("Tira " + numeroTira + " clicada! Total: " + tirasClicadas.Count + "/" + totalTirasNecessarias);
+
+        if (tirasClicadas.Count >= totalTirasNecessarias)
+        {
+            ConcluirPuzzle();
+        }
+    }
+
     public void VerificarVitoriaGeral()
     {
         if (puzzleConcluido) return;
 
-        // Verifica se todas as peças estão encaixadas
         foreach (var peca in pecas)
         {
             if (peca != null && !peca.EstaEncaixada)
@@ -51,6 +72,11 @@ public class PuzzlePergaminho : MonoBehaviour
             }
         }
 
+        ConcluirPuzzle();
+    }
+
+    private void ConcluirPuzzle()
+    {
         puzzleConcluido = true;
 
         if (mensagemPergaminhoConcluido != null)
@@ -58,27 +84,30 @@ public class PuzzlePergaminho : MonoBehaviour
             mensagemPergaminhoConcluido.SetActive(true);
         }
 
-        // Toca o som de resposta correta/sucesso do fragmento recuperado
         if (GerenciadorDeSons.Instance != null)
         {
             GerenciadorDeSons.Instance.TocarSomRespostaCorreta();
         }
 
-        // FECHAMENTO DO PUZZLE E ABERTURA DIRETA DO PAINEL AZUL
         if (painelPergaminho != null)
         {
-            painelPergaminho.SetActive(false); // Fecha o painel do minigame
+            painelPergaminho.SetActive(false);
         }
 
         if (painelFragmento1 != null)
         {
-            painelFragmento1.SetActive(true); // Abre direto o painel azul do fragmento
+            painelFragmento1.SetActive(true);
+            Invoke(nameof(EsconderFragmento1), tempoExibicaoFragmento);
+        }
+        else if (!string.IsNullOrEmpty(nomeProximaCena))
+        {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(nomeProximaCena);
         }
 
-        Debug.Log("Pergaminho concluído com sucesso e fragmento exibido!");
+        Debug.Log("Pergaminho concluído com sucesso!");
     }
 
-    // Mantido caso o jogador feche manualmente antes de terminar
     public void ClicarBotaoSair()
     {
         if (mensagemPergaminhoConcluido != null)
@@ -91,10 +120,10 @@ public class PuzzlePergaminho : MonoBehaviour
             painelPergaminho.SetActive(false);
         }
 
-        // Garante que se o puzzle acabou, o painel azul abre ao clicar no botão
         if (puzzleConcluido && painelFragmento1 != null)
         {
             painelFragmento1.SetActive(true);
+            Invoke(nameof(EsconderFragmento1), tempoExibicaoFragmento);
         }
         else
         {
@@ -109,7 +138,11 @@ public class PuzzlePergaminho : MonoBehaviour
             painelFragmento1.SetActive(false);
         }
 
-        // Devolve o tempo e permite a movimentação do personagem na cena
         Time.timeScale = 1f;
+
+        if (!string.IsNullOrEmpty(nomeProximaCena))
+        {
+            SceneManager.LoadScene(nomeProximaCena);
+        }
     }
 }

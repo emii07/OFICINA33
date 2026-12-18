@@ -37,6 +37,7 @@ public class PecaArrastavel : MonoBehaviour, IDragHandler, IEndDragHandler
         if (estaEncaixada) return;
 
         float distancia = Vector2.Distance(rectTransform.anchoredPosition, posicaoCorreta);
+        Debug.Log($"[{gameObject.name}] Posição atual: {rectTransform.anchoredPosition} | Alvo: {posicaoCorreta} | Distância: {distancia} (Tolerância: {tolerancia})");
 
         if (distancia <= tolerancia)
         {
@@ -44,10 +45,13 @@ public class PecaArrastavel : MonoBehaviour, IDragHandler, IEndDragHandler
             estaEncaixada = true;
             Debug.Log($"[Puzzle] Peça {gameObject.name} ENCAIXADA com sucesso!");
 
-            // Notifica o script principal do Puzzle
             if (PuzzlePergaminho.Instancia != null)
             {
                 PuzzlePergaminho.Instancia.VerificarVitoriaGeral();
+            }
+            else
+            {
+                Debug.LogError("[Puzzle] PuzzlePergaminho.Instancia está NULL!");
             }
         }
     }
